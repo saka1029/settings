@@ -2,6 +2,7 @@
 
 ## Caps <-> Ctrl
 
+以下を.profileに追加する。
 ```
 setxkbmap -option "ctrl:swapcaps"
 ```
