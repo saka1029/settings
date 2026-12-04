@@ -128,3 +128,29 @@ git clone ssh://iplay60:8022/~/repository/test
 ```
 
 パスワード入力を省略したい場合はsshの公開鍵をiplay60の~/.ssh/authorized_keyに貼り付ける。
+
+## リポジトリをミラーする。
+
+ミラー先の空のリポジトリを作成する。
+ここではミラー先を`mirror`とする。
+
+ミラー元のベアクローンを作成する。
+(作成する先は一時ディレクトリ`temp`にする)
+```
+mkdir temp
+cd temp
+git clone --bare https://github.com/saka1029/origin.git
+```
+
+新しいリポジトリをミラープッシュする。
+```
+cd origin.git
+git push --mirror https://github.com/saka1029/mirror.git
+```
+
+一時ディレクトリ以下を削除する。
+```
+cd ../..
+rm -rf temp
+```
+
